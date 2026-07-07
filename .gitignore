@@ -1,0 +1,36 @@
+# Virtual Environment
+.venv/
+venv/
+ENV/
+
+# Python cache
+**/__pycache__/
+.pytest_cache/
+*.pyc
+*.pyo
+*.pyd
+
+# Jupyter Notebook checkpoints
+.ipynb_checkpoints/
+*/.ipynb_checkpoints/
+
+# MLflow outputs
+mlruns/
+mlflow_util_plots/
+mlflow.db
+*.db
+
+# IDEs
+.vscode/
+.idea/
+
+# Datasets
+data/
+
+# Model checkpoints and logs
+checkpoints/
+logs/
+*.pth
+
+# Documents
+docs/
