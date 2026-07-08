@@ -23,6 +23,7 @@ mlflow.db
 # IDEs
 .vscode/
 .idea/
+notebooks/
 
 # Datasets
 data/
@@ -31,6 +32,10 @@ data/
 checkpoints/
 logs/
 *.pth
+*.log
 
 # Documents
 docs/
+
+# Weights & Biases
+wandb/
