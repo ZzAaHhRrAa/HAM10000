@@ -1,20 +1,23 @@
 # ── SYSTEM & ENVIRONMENT CONFIGURATION ────────────────────────────────
 system:
   seed: 42
-  device: "cpu"                  # Options: "cpu", "cuda", "mps"
-  num_workers: 0                 # Keep at 0 for stable local CPU debugging on Windows
+  device: "cuda"                 # Options: "cpu", "cuda", "mps"
+  num_workers: 4
 
 # ── PATHS & DIRECTORIES ───────────────────────────────────────────────
 paths:
   data_root: "data"              # Path to your dataset directory
   checkpoint_dir: "checkpoints/" # Where best/last model weights will save
   log_dir: "logs/"               # Where training metrics/tensorboard logs go
+  optuna_db: "optuna_study.db"
+  optuna_study_name: "ham10000_search"
+  optuna_experiment_name: "HAM10000_Optuna_Search"
 
 # ── DATASET & DATALOADER CONFIGURATION ────────────────────────────────
 data:
-  batch_size: 32                 # Small batch size (e.g., 4 or 8) for fast CPU processing
-  image_size: 64                 # EuroSAT RGB default is 64x64 pixels
-  num_classes: 10
+  batch_size: 8
+  image_size: 224
+  num_classes: 7
   test_size: 0.15                # 15% reserved for final testing
   val_size: 0.1765               # Results in a clean 70/15/15 Train/Val/Test split
 
@@ -23,17 +26,17 @@ model:
   architecture: "resnet50"       # Lightweight backbone, perfect for a baseline
   pretrained: true               # Use ImageNet weights for transfer learning
   freeze_backbone: true          # Freeze feature extractor layers for fast CPU training
-  unfreeze_blocks: 2 
+  unfreeze_blocks: 2
 
 # ── HYPERPARAMETERS & OPTIMIZATION ────────────────────────────────────
 training:
-  epochs: 100                    # Keep it low (e.g., 3-5) just to verify code locally
-  learning_rate: 0.0001          # Default starting LR for Adam optimizer
+  epochs: 30
+  learning_rate: 0.00018       # Default starting LR for Adam optimizer
   optimizer: "adam"              # Options: "adam", "adamw", "sgd"
   loss_criterion: "cross_entropy"
-
-# ── Optuna ────────────────────────────────────────────────────────────
   n_trials: 20                   # number of hyperparameter combinations to try
   lr_min: 0.00001                # search range for learning rate
   lr_max: 0.01
   batch_sizes: [8, 16, 32]       # Optuna will pick between these
+  optuna_max_epochs: 12          # capped epoch budget per trial (not the full training run)
+  optuna_warmup_steps: 3         # epochs before pruning can trigger
