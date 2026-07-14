@@ -1,0 +1,6 @@
+outs:
+- md5: 5457886a010a05773d0a3501ec7415dd.dir
+  size: 542209080
+  nfiles: 2
+  hash: md5
+  path: checkpoints

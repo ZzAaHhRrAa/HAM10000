@@ -40,3 +40,4 @@ docs/
 # Weights & Biases
 wandb/
 /data
+/checkpoints
