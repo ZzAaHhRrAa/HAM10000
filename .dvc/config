@@ -1,0 +1,4 @@
+[core]
+    remote = localstorage
+['remote "localstorage"']
+    url = D:\Personal Projects\DVC\HAM10000_dvc_storage
