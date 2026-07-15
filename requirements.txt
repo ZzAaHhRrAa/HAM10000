@@ -1,3 +1,5 @@
+--extra-index-url https://download.pytorch.org/whl/cu118
+
 albumentations==2.0.8
 docker==7.1.0
 matplotlib==3.11.0
@@ -7,10 +9,11 @@ opencv-python-headless==4.13.0.92
 pandas==2.3.3
 PyYAML==6.0.3
 scikit-learn==1.9.0
-torch==2.12.1
-torchvision==0.27.1
+torch==2.7.0+cu118
+torchvision==0.22.0+cu118
 optuna
 grad-cam
 seaborn
 umap-learn
 ipykernel
+dvc
