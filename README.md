@@ -248,9 +248,6 @@ Across all 7 classes, attention consistently concentrates on the lesion itself r
 └── requirements.txt
 ```
 
-> **Note on notebooks:** per course guidance, notebooks are excluded from version control (`notebooks/` is in `.gitignore`). All EDA findings and plots are reproduced directly in this README instead.
-
----
 
 ## Installation & Usage
 
