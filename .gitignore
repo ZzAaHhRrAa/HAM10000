@@ -24,6 +24,7 @@ mlflow.db
 .vscode/
 .idea/
 notebooks/
+*.ipynb
 
 # Datasets
 data/
